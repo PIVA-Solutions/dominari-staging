@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#000000">
+<title>Dominari Barber Club | Barbearia na Penha</title>
+<meta name="description" content="Corte, barba e horário marcado na Penha, em São Paulo. Escolha o serviço, o barbeiro e o horário.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=1">
+<script src="config.js?v=1" defer></script><script src="app.js?v=1" defer></script>
+</head>
+<body>
+<a class="pular" href="#servicos">Ir para os serviços</a>
+<p class="faixa">Demonstração · horários fictícios</p>
+<header class="topo">
+  <a class="marca" href="#inicio">Dominari <span>Barber Club</span></a>
+  <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#equipe">Barbeiros</a><a href="#local">Onde fica</a></nav>
+</header>
+<main>
+  <section class="abertura" id="inicio">
+    <div class="abertura-texto">
+      <h1>Corte, barba e horário marcado.</h1>
+      <p class="apoio">Barbearia na Penha, em São Paulo. Escolha o barbeiro e o horário aqui, sem criar conta.</p>
+      <ul class="atalhos" data-atalhos></ul>
+      <button class="botao" type="button" data-agendar>Agendar horário</button>
+      <p class="aviso" role="status" data-aviso></p>
+    </div>
+    <div class="poste" aria-hidden="true"><i></i></div>
+  </section>
+
+  <section class="servicos" id="servicos">
+    <div class="miolo">
+      <div class="servicos-topo">
+        <h2>Serviços e valores</h2>
+        <p>Toque em um serviço para ver os horários. Os combos têm preço próprio.</p>
+        <label for="busca">Procurar serviço</label>
+        <input id="busca" type="search" autocomplete="off" placeholder="Ex.: sobrancelha">
+      </div>
+      <div data-lista aria-live="polite"><p>Carregando serviços…</p></div>
+    </div>
+  </section>
+
+  <section class="equipe" id="equipe">
+    <div class="miolo">
+      <h2>Quem atende</h2>
+      <ul data-equipe></ul>
+      <p>Na hora de agendar, escolha o seu barbeiro ou deixe em "Qualquer disponível".</p>
+    </div>
+  </section>
+
+  <section class="local" id="local">
+    <div class="miolo local-grade">
+      <div><h2>Onde fica</h2><address data-endereco></address><a class="ligacao" data-mapa target="_blank" rel="noopener noreferrer">Abrir no mapa</a></div>
+      <dl data-info></dl>
+    </div>
+  </section>
+</main>
+<footer><div class="miolo"><p>Dominari Barber Club</p><p><a data-instagram target="_blank" rel="noopener noreferrer">Instagram</a></p><p>Site em demonstração, por <a href="https://pivasolutions.com.br" target="_blank" rel="noopener">PIVA Solutions</a></p></div></footer>
+<noscript><p class="faixa">Para ver serviços e horários, ative o JavaScript.</p></noscript>
+</body>
+</html>
