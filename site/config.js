@@ -11,8 +11,7 @@ window.SITE = {
     ["No local", "Wi-fi, estacionamento e acessibilidade. Atende crianças."]
   ],
   atalhos: ["corte", "barba", "corte-e-barba"],
-  // Trocar a base para https://agenda.pivasolutions.com.br/v1 quando o DNS existir (o endereço atual redireciona sozinho).
-  modulos: { agenda: { ativo: true, base: "https://piva-solutions.github.io/piva-agenda-dist/v1", empresa: "dominari" } },
+  modulos: { agenda: { ativo: true, base: "https://agenda.pivasolutions.com.br/v1", empresa: "dominari" } },
   // Reserva: só aparece se a agenda não responder. A fonte oficial é o painel da PIVA Agenda.
   servicos: [
     {"codigo": "corte", "nome": "Corte", "categoria": "Corte", "duracao_min": 60, "preco": 50},
