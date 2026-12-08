@@ -101,7 +101,7 @@ button { cursor: pointer; touch-action: manipulation; }
 @media (min-width: 900px) { .tabela details ul { columns: 2; column-gap: 56px; } .tabela li { break-inside: avoid; } }
 
 /* A fita de LED do espelho guarda o pedido na base da tela */
-.servicos > .pedido { position: sticky; bottom: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; width: auto; max-width: none; margin: clamp(36px, 7vh, 72px) calc(-1 * var(--lado)) 0; padding: 16px var(--lado) calc(16px + env(safe-area-inset-bottom)); background: #000; box-shadow: 0 -2px 0 var(--led), 0 -3px 22px 1px rgba(214, 234, 246, .5); clip-path: inset(-40px 0 1px); }
+.servicos > .pedido { position: sticky; bottom: -2px; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; width: auto; max-width: none; margin: clamp(36px, 7vh, 72px) calc(-1 * var(--lado)) 0; padding: 16px var(--lado) calc(16px + env(safe-area-inset-bottom)); background: #000; box-shadow: 0 -2px 0 var(--led), 0 -3px 22px 1px rgba(214, 234, 246, .5); clip-path: inset(-40px 0 1px); }
 .pedido strong { display: block; font: 600 clamp(23px, 2.3vw, 34px)/1.1 var(--titulo); text-wrap: balance; }
 .pedido span { color: var(--ouro-claro); font-weight: 700; font-variant-numeric: tabular-nums; }
 .pedido small { display: block; line-height: 1.35; color: var(--cinza); font-size: 15px; }
