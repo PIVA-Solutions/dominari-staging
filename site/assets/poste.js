@@ -1,12 +1,18 @@
 /* O poste de barbeiro do logo, em 3D (WebGL2 puro, sem bibliotecas).
-   É um objeto só, fixo na tela: cada seção diz em data-poste onde ele fica ("x y inclinação profundidade escala brilho")
-   e a rolagem leva de uma pose à outra. data-poste-m vale para telas em pé.
+   É um objeto só, fixo na tela: cada seção tem em POSES onde ele fica ("x y inclinação profundidade escala brilho")
+   e a rolagem leva de uma pose à outra. A segunda pose vale para telas em pé.
    Com um [data-ancora] na seção, x e y contam a partir dele: "ponta" encosta a bola de baixo nele, "meio" centraliza o poste, "lado" usa só o x. */
 (function () {
   "use strict";
-  var tela = document.querySelector("[data-tela]"), gl = tela.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
+  var POSES = { abertura: ["0 0 -13 20 .98 1", "0 0 -25 22 .84 1"], servicos: ["0 0 7 -12 1.3 1", "0 0 0 0 1.12 1"], profissionais: ["0 0 0 -9 1.02 1", "0 0 0 -9 .44 1"], local: ["0 0 -7 -12 .86 1", "0 0 76 12 .4 1"] };
+  function novo(tag, classe, ancora) { var n = document.createElement(tag); n.className = classe; if (ancora) n.dataset.ancora = ancora; return n; }
+  function q(s) { return document.querySelector(s); }
+  Object.keys(POSES).forEach(function (k) { var s = q('[data-secao="' + k + '"]'); s.dataset.poste = POSES[k][0]; s.dataset.posteM = POSES[k][1]; });
+  q(".letreiro b").dataset.ancora = "ponta"; q(".profissionais ul").dataset.ancora = "meio"; q(".servicos").prepend(novo("div", "servicos-poste", "lado")); q(".local").prepend(novo("div", "local-poste", "meio"));
+  var tela = novo("canvas", "tela"), pausa = novo("button", "pausa"), girando = true; tela.setAttribute("aria-hidden", "true"); q(".topo").before(tela);
+  pausa.type = "button"; pausa.textContent = "Parar o poste"; q(".abertura .acoes").after(pausa);
+  var gl = tela.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true });
   var calmo = matchMedia("(prefers-reduced-motion: reduce)"), raiz = document.documentElement;
-  window.Poste = { impulso: function () {}, girar: function () {} };
   if (!gl) { raiz.dataset.poste3d = "nao"; return; }
 
   var VERT = `#version 300 es
@@ -128,6 +134,6 @@
   if (matchMedia("(hover: hover)").matches) addEventListener("pointermove", function (e) { if (calmo.matches) return; mira = [(e.clientX / larg - .5) * .9, (e.clientY / alt - .5) * .35]; acordar(); }, { passive: true });
   tela.addEventListener("webglcontextlost", function (e) { e.preventDefault(); });
   tela.addEventListener("webglcontextrestored", function () { preparar(); gl.viewport(0, 0, tela.width, tela.height); acordar(); });
-  window.Poste.impulso = function () { if (!calmo.matches) { vel += 1.1; acordar(); } };
-  window.Poste.girar = function (sim) { ligado = sim; if (!sim) vel = 0; acordar(); };
+  document.addEventListener("piva-site:escolha", function () { if (!calmo.matches) { vel += 1.1; acordar(); } });
+  pausa.addEventListener("click", function () { girando = ligado = !girando; if (!ligado) vel = 0; pausa.textContent = girando ? "Parar o poste" : "Girar o poste"; acordar(); });
 })();

@@ -5,7 +5,7 @@
 - Fotos autorizadas do espaço, da equipe e dos cortes.
 - Horário oficial: o AppBarber diz 9h às 22h (8h no domingo e na segunda); o Google mostra abertura às 10h e, na terça 08/12, fechamento às 20h. A agenda oferece horário até a noite.
 - Confirmar preços e durações (corte e "corte e barba" constam com 60 min os dois).
-- WhatsApp: fica desligado enquanto for demonstração.
+- WhatsApp: número e autorização. Fica desligado enquanto for demonstração; com o número em `site/config.js`, o pedido pelo WhatsApp passa a funcionar quando a agenda estiver desligada.
 - Um post do Instagram fala em aumento de R$ 5 no corte; o site mostra R$ 50.
 - História ("Ex Barbearia 113, há mais de 10 anos"): confirmar antes de publicar.
 
