@@ -3,6 +3,12 @@
 - Autorização para usar nome, dados e equipe.
 - Logo limpo, sem o gorro de Natal. Hoje o nome aparece só em texto.
 - Fotos autorizadas do espaço, da equipe e dos cortes.
-- Horário oficial: o AppBarber diz 9h (8h no domingo e na segunda), o Google mostra 10h.
+- Horário oficial: o AppBarber diz 9h às 22h (8h no domingo e na segunda); o Google mostra abertura às 10h e, na terça 08/12, fechamento às 20h. A agenda oferece horário até a noite.
 - Confirmar preços e durações (corte e "corte e barba" constam com 60 min os dois).
 - WhatsApp: fica desligado enquanto for demonstração.
+- Um post do Instagram fala em aumento de R$ 5 no corte; o site mostra R$ 50.
+- História ("Ex Barbearia 113, há mais de 10 anos"): confirmar antes de publicar.
+
+# Pendência na PIVA Agenda
+
+- A gaveta soma serviços marcados separados: Corte + Barba dá R$ 95 e 1h30, e o combo da tabela é R$ 90 e 1h. No site isso já não acontece; dentro da gaveta, sim.

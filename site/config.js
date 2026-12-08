@@ -1,5 +1,6 @@
 // Dados públicos de 08/12/2026, a confirmar com o dono (ver PENDENCIAS.md).
 window.SITE = {
+  origem: "publica-a-confirmar",
   // Em demonstração o número fica vazio de propósito: nenhum visitante é mandado ao WhatsApp da barbearia.
   whatsapp: "",
   instagram: "https://www.instagram.com/dominaribarberclub/",
@@ -10,7 +11,28 @@ window.SITE = {
     ["Pagamento", "Dinheiro, PIX, débito e crédito"],
     ["No local", "Wi-fi, estacionamento e acessibilidade. Atende crianças."]
   ],
-  atalhos: ["corte", "barba", "corte-e-barba"],
+  // Partes que a pessoa toca para montar o pedido. "achar" são os trechos do código do serviço, os mais longos primeiro.
+  partes: [
+    { id: "corte", nome: "corte", grupo: "Corte e acabamento", achar: ["corte"] },
+    { id: "barba", nome: "barba", grupo: "Barba", achar: ["barba"] },
+    { id: "sobrancelha", nome: "sobrancelha", grupo: "Estética e cera", achar: ["sobrancelha"] },
+    { id: "acabamento", nome: "acabamento", grupo: "Corte e acabamento", achar: ["acabamento"] },
+    { id: "limpeza", nome: "limpeza de pele", grupo: "Estética e cera", achar: ["limpeza-de-pele-superficial", "limpeza-de-pele"] },
+    { id: "hidratacao", nome: "hidratação", grupo: "Química e coloração", achar: ["hidratacao"] },
+    { id: "cera-nariz", nome: "cera no nariz", grupo: "Estética e cera", achar: ["cera-nariz"] },
+    { id: "cera-orelha", nome: "cera na orelha", grupo: "Estética e cera", achar: ["cera-orelha", "orelha"] },
+    { id: "penteado", nome: "penteado", grupo: "Corte e acabamento", achar: ["penteado"] },
+    { id: "camuflagem", nome: "camuflagem", grupo: "Química e coloração", achar: ["camuflagem"] },
+    { id: "luzes", nome: "luzes", grupo: "Química e coloração", achar: ["luzes"] },
+    { id: "platinado", nome: "platinado", grupo: "Química e coloração", achar: ["platinado"] },
+    { id: "coloracao", nome: "coloração", grupo: "Química e coloração", achar: ["coloracao-preto-colorido"] },
+    { id: "relaxamento", nome: "relaxamento", grupo: "Química e coloração", achar: ["relaxamento"] },
+    { id: "progressiva", nome: "progressiva", grupo: "Química e coloração", achar: ["progressiva"] },
+    { id: "botox", nome: "botox", grupo: "Química e coloração", achar: ["botox"] }
+  ],
+  grupos: ["Corte e acabamento", "Barba", "Combos de corte e barba", "Combos de corte", "Outros combos", "Química e coloração", "Estética e cera"],
+  // Texto para serviço sem preço fechado na agenda.
+  aPartir: { luzes: 100 },
   modulos: { agenda: { ativo: true, base: "https://agenda.pivasolutions.com.br/v1", empresa: "dominari" } },
   // Reserva: só aparece se a agenda não responder. A fonte oficial é o painel da PIVA Agenda.
   servicos: [
