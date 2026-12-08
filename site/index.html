@@ -9,8 +9,8 @@
 <meta property="og:url" content="https://dominari.pivasolutions.com.br/"><meta property="og:image" content="https://dominari.pivasolutions.com.br/compartilhar.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fontes/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=3">
-<script src="config.js?v=3" defer></script><script src="poste.js?v=3" defer></script><script src="app.js?v=3" defer></script>
+<link rel="stylesheet" href="estilo.css?v=4">
+<script src="config.js?v=4" defer></script><script src="poste.js?v=4" defer></script><script src="app.js?v=4" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HairSalon","name":"Dominari Barber Club","url":"https://dominari.pivasolutions.com.br/","address":{"@type":"PostalAddress","streetAddress":"Av. Amador Bueno da Veiga, 1625","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"03635-001","addressCountry":"BR"},"sameAs":["https://www.instagram.com/dominaribarberclub/"]}</script>
 </head>
 <body>
@@ -33,15 +33,15 @@
 
   <section class="servicos" id="servicos" data-poste="0 0 7 -12 1.3 1" data-poste-m="0 0 0 0 1.12 1">
     <div class="servicos-poste" data-ancora="lado"></div>
-    <h2 class="frase" aria-live="polite" data-frase>Hoje vou de corte.</h2>
-    <p class="dica">Toque em tudo o que você quer fazer. O preço já sai fechado.</p>
-    <div class="palavras" role="group" aria-label="O que você quer fazer" data-palavras></div>
+    <h2>O que vamos fazer hoje?</h2>
+    <div class="bases" role="radiogroup" aria-label="Serviço principal" data-bases></div>
+    <fieldset class="extras"><legend data-extras-titulo></legend><p data-extras-nota></p><div class="extras-lista" data-extras></div></fieldset>
     <details class="tabela">
       <summary>Tabela completa de valores</summary>
       <label for="busca">Procurar serviço</label><input id="busca" type="search" autocomplete="off" placeholder="Ex.: sobrancelha">
       <div data-lista></div>
     </details>
-    <div class="pedido"><p role="status"><strong data-pedido-nome></strong><span data-pedido-nota></span></p><button class="botao" type="button" data-pedido-botao>Ver horários</button></div>
+    <div class="pedido"><p role="status"><strong data-pedido-nome></strong><span data-pedido-nota></span> <small data-pedido-troca></small></p><button class="botao" type="button" data-pedido-botao>Ver horários</button></div>
   </section>
 
   <section class="equipe" id="equipe" data-poste="0 0 0 -9 1.02 1" data-poste-m="0 0 0 -9 .44 1">

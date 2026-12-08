@@ -1,7 +1,7 @@
 /* Site da Dominari. Agenda pelo Contrato de Módulo v1: com o módulo disponível, serviços e preços vêm dele; sem ele, valem os do config. */
 (function () {
   "use strict";
-  var C = window.SITE, agenda = false, pronta, servicos, mapa, escolha = ["corte"], recusada = null;
+  var C = window.SITE, agenda = false, pronta, servicos, mapa, base, atual = null, saiu = [];
   function $(s) { return document.querySelector(s); }
   function $$(s) { return [].slice.call(document.querySelectorAll(s)); }
   function el(tag, attrs) { var n = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); [].slice.call(arguments, 2).forEach(function (c) { n.append(c); }); return n; }
@@ -25,47 +25,56 @@
     });
   }
 
-  /* ---------- Escolha por partes ----------
-     Cada serviço da tabela é um conjunto de partes (corte + barba...). A pessoa toca nas partes e o site acha o serviço
-     que já existe com exatamente elas. O preço é sempre o desse serviço: nada é somado. */
+  /* ---------- Escolha em dois passos ----------
+     1) corte, barba, os dois ou outro serviço; 2) o que incluir. Cada combinação é um serviço que já existe na tabela,
+     com preço próprio: nada é somado. O preço ao lado de cada adicional é o total do pedido com ele. */
+  var BASES = [{ id: "corte", nome: "Corte", p: ["corte"] }, { id: "barba", nome: "Barba", p: ["barba"] }, { id: "ambos", nome: "Corte e barba", p: ["corte", "barba"] }, { id: "outro", nome: "Outro serviço", p: [] }];
   function partes(s) {
     var resto = "-" + s.codigo + "-", achadas = [];
     C.partes.forEach(function (p) { p.achar.forEach(function (a) { if (achadas.indexOf(p.id) < 0 && resto.indexOf("-" + a + "-") > -1) { resto = resto.replace("-" + a + "-", "-"); achadas.push(p.id); } }); });
-    return /^[-e]*$/.test(resto) ? achadas : []; // serviço novo, com parte desconhecida: fica só na tabela
+    return /^[-e]*$/.test(resto) ? achadas : []; // parte desconhecida: o serviço fica só na tabela
   }
   function parte(id) { return C.partes.find(function (p) { return p.id === id; }); }
-  function nomes(ids) { return ids.map(function (i) { return parte(i).nome; }); }
-  function com(ids) { return mapa.filter(function (m) { return m.p.length && ids.every(function (i) { return m.p.indexOf(i) > -1; }); }).sort(function (a, b) { return a.p.length - b.p.length; }); }
-  function palavras() {
-    $("[data-palavras]").replaceChildren.apply($("[data-palavras]"), C.partes.filter(function (p) { return com([p.id]).length; }).map(function (p) {
-      var b = el("button", { type: "button", class: "palavra", "data-parte": p.id }, maiuscula(p.nome)); b.addEventListener("click", function () { tocar(p.id); }); return b;
+  function tem(l, x) { return l.indexOf(x) > -1; }
+  function da(b) { return mapa.filter(function (m) { return m.p.length && ["corte", "barba"].every(function (x) { return tem(m.p, x) === tem(b.p, x); }); }); }
+  // O maior serviço da tabela que cabe no que foi pedido (e que tem o adicional "com", se houver)
+  function achar(b, extras, com) {
+    var pode = b.p.concat(extras, com || []);
+    return da(b).filter(function (m) { return (!com || tem(m.p, com)) && m.p.every(function (x) { return tem(pode, x); }); }).sort(function (x, y) { return y.p.length - x.p.length; })[0];
+  }
+  function extrasDe(m) { return m.p.filter(function (x) { return x !== "corte" && x !== "barba"; }); }
+  function opcao(tipo, grupo, marcada, nome, valor, mudar) {
+    var i = el("input", { type: tipo, name: grupo }), l = el("label", { class: "opcao" }, i, el("span", null, nome), el("b", null, valor)); i.checked = marcada; i.addEventListener("change", mudar); return l;
+  }
+  function bases() {
+    $("[data-bases]").replaceChildren.apply($("[data-bases]"), BASES.filter(function (b) { return b.p.length ? achar(b, []) : da(b).length; }).map(function (b) {
+      var precos = da(b).map(function (m) { return m.s.preco; }).filter(function (v) { return v != null; });
+      return opcao("radio", "base", b === base, b.nome, b.p.length ? preco(achar(b, []).s) : precos.length ? "desde " + reais(Math.min.apply(null, precos)) : "", function () { base = b; atual = b.p.length ? achar(b, []) : null; saiu = []; window.Poste.impulso(); adicionais(); pedido(); });
     }));
   }
-  function tocar(id) {
-    recusada = null;
-    if (escolha.indexOf(id) > -1) escolha = escolha.filter(function (x) { return x !== id; });
-    else if (com(escolha.concat(id)).length) escolha = escolha.concat(id);
-    else recusada = id;
-    if (!recusada) window.Poste.impulso();
-    pedido();
+  function adicionais() {
+    var caixa = $("[data-extras]"), linhas;
+    $("[data-extras-titulo]").textContent = base.p.length ? "Quer incluir algo?" : "Qual serviço?";
+    $("[data-extras-nota]").textContent = base.p.length ? "O valor ao lado é o total, já com " + base.nome.toLowerCase() + "." : "";
+    if (!base.p.length) linhas = da(base).map(function (m) { return opcao("radio", "extra", m === atual, m.s.nome, preco(m.s), function () { atual = m; window.Poste.impulso(); pedido(); }); });
+    else {
+      var agora = extrasDe(atual);
+      linhas = C.partes.filter(function (p) { return !tem(base.p, p.id) && da(base).some(function (m) { return tem(m.p, p.id); }); }).map(function (p) {
+        var marcada = tem(agora, p.id), novo = marcada ? achar(base, agora.filter(function (x) { return x !== p.id; })) : achar(base, agora, p.id);
+        if (!novo) return null;
+        var l = opcao("checkbox", p.id, marcada, maiuscula(p.nome), preco(marcada ? atual.s : novo.s), function () {
+          saiu = marcada ? [] : agora.filter(function (x) { return !tem(novo.p, x); }); atual = novo; window.Poste.impulso(); adicionais(); pedido(); caixa.querySelector("[name='" + p.id + "']").focus({ preventScroll: true });
+        }); return l;
+      }).filter(Boolean);
+    }
+    caixa.replaceChildren.apply(caixa, linhas);
   }
   function pedido() {
-    if (!com(escolha).length) escolha = [];
-    var ordem = C.partes.map(function (p) { return p.id; }).filter(function (i) { return escolha.indexOf(i) > -1; }), melhor = ordem.length && com(ordem)[0];
-    var frase = ordem.length ? "Hoje vou de " + juntar(nomes(ordem)) + "." : "Hoje vou de quê?", t, nota, rotulo, fazer;
-    if ($("[data-frase]").textContent !== frase) $("[data-frase]").textContent = frase;
-    $$(".palavra").forEach(function (b) { var id = b.dataset.parte, sim = escolha.indexOf(id) > -1; b.setAttribute("aria-pressed", sim); b.classList.toggle("fora", !sim && !com(escolha.concat(id)).length); });
-    if (recusada) {
-      var r = recusada; t = maiuscula(parte(r).nome) + " não entra nesse combo"; nota = "A tabela não tem essa combinação."; rotulo = "Trocar"; fazer = function () { escolha = []; tocar(r); };
-    } else if (!ordem.length) {
-      t = "Toque no que quer fazer"; nota = "ou vá direto à agenda"; rotulo = "Agendar horário"; fazer = function () { agendar([], this); };
-    } else if (melhor.p.length === ordem.length) {
-      t = melhor.s.nome; nota = preco(melhor.s) + ", " + tempo(melhor.s.duracao_min); rotulo = "Ver horários"; fazer = function () { agendar([melhor.s.codigo], this); };
-    } else {
-      var faltam = juntar(nomes(melhor.p.filter(function (i) { return ordem.indexOf(i) < 0; })));
-      t = maiuscula(juntar(nomes(ordem))) + " só em combo"; nota = "Com " + faltam + ": " + preco(melhor.s); rotulo = "Incluir " + faltam; fazer = function () { escolha = melhor.p.slice(); window.Poste.impulso(); pedido(); };
-    }
-    $("[data-pedido-nome]").textContent = t; $("[data-pedido-nota]").textContent = nota; $("[data-pedido-botao]").textContent = rotulo; $("[data-pedido-botao]").onclick = fazer;
+    var b = $("[data-pedido-botao]"), s = atual && atual.s;
+    $("[data-pedido-nome]").textContent = s ? s.nome : "Escolha o serviço";
+    $("[data-pedido-nota]").textContent = s ? preco(s) + ", " + tempo(s.duracao_min) : "";
+    $("[data-pedido-troca]").textContent = saiu.length ? "Sem " + juntar(saiu.map(function (x) { return parte(x).nome; })) + ": não há esse combo." : "";
+    b.textContent = s ? "Ver horários" : "Abrir agenda"; b.onclick = function () { agendar(s ? [s.codigo] : [], b); };
   }
 
   /* ---------- Tabela completa ---------- */
@@ -88,7 +97,9 @@
   function resumo(l) { return JSON.stringify((l || []).map(function (s) { return [s.codigo, s.nome, s.preco, s.duracao_min]; }).sort()); }
   function mostrar(novos) {
     var igual = resumo(novos) === resumo(servicos); servicos = novos; if (igual) return; // nada mudou: não mexe no que a pessoa já está usando
-    mapa = servicos.map(function (s) { return { s: s, p: partes(s) }; }); palavras(); pedido(); lista();
+    mapa = servicos.map(function (s) { return { s: s, p: partes(s) }; }); 
+    base = BASES.find(function (b) { return b.p.length && achar(b, []); }) || BASES[3]; atual = base.p.length ? achar(base, []) : null; saiu = [];
+    bases(); adicionais(); pedido(); lista();
   }
   function carregar(m) { // resolve disponivel só se o módulo respondeu em até 8 s
     return new Promise(function (ok) {

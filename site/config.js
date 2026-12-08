@@ -9,9 +9,9 @@ window.SITE = {
   info: [
     ["Horário", "Terça a sábado, das 9h às 22h\nDomingo e segunda, das 8h às 22h"],
     ["Pagamento", "Dinheiro, PIX, débito e crédito"],
-    ["No local", "Wi-fi, estacionamento e acessibilidade. Atende crianças."]
+    ["No local", "Wi-fi e acessibilidade. Atende crianças."]
   ],
-  // Partes que a pessoa toca para montar o pedido. "achar" são os trechos do código do serviço, os mais longos primeiro.
+  // Partes que formam os serviços: servem para oferecer os adicionais de cada escolha. "achar" são os trechos do código do serviço, os mais longos primeiro.
   partes: [
     { id: "corte", nome: "corte", grupo: "Corte e acabamento", achar: ["corte"] },
     { id: "barba", nome: "barba", grupo: "Barba", achar: ["barba"] },
