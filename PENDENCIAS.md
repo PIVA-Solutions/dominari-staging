@@ -1,7 +1,7 @@
 # Pendências com o dono
 
 - Autorização para usar nome, dados e equipe.
-- Logo limpo, sem o gorro de Natal. Hoje o nome aparece só em texto.
+- Logo: chegou o oficial (Assets/BRanding, 10/12). Já está no favicon, no ícone, na imagem de compartilhar e no selo do rodapé. Falta o dono aprovar esses usos.
 - Fotos autorizadas do espaço, da equipe e dos cortes.
 - Horário oficial: o AppBarber diz 9h às 22h (8h no domingo e na segunda); o Google mostra abertura às 10h e, na terça 08/12, fechamento às 20h. A agenda oferece horário até a noite.
 - Confirmar preços e durações (corte e "corte e barba" constam com 60 min os dois).
