@@ -11,10 +11,10 @@ window.SITE = {
   pagina: {
     titulo: "Dominari Barber Club | Barbearia na Penha", tituloCompartilhar: "Dominari Barber Club", corTema: "#000000",
     descricao: "Corte, barba e horário marcado na Penha, em São Paulo. Escolha o serviço, o barbeiro e o horário.", descricaoCompartilhar: "Corte, barba e horário marcado na Penha, em São Paulo.",
-    imagem: { src: "assets/compartilhar.jpg", largura: 1200, altura: 630, alt: "Dominari Barber Club, com um poste de barbeiro preto, branco e dourado" },
+    imagem: { src: "assets/compartilhar.jpg", largura: 1200, altura: 630, alt: "Logo da Dominari Barber Club: um D dourado com coroa e um poste de barbeiro, sobre fundo preto" },
     fontes: ["assets/fontes/cormorant-garamond.woff2"]
   },
-  marca: { favicon: "assets/favicon.svg" },
+  marca: { favicon: "assets/favicon.png", icone: "assets/icone.png" }, // recortes do logo oficial (Assets/BRanding)
 
   // Em demonstração o número fica vazio de propósito: nenhum visitante é mandado ao WhatsApp da barbearia.
   // Com o número (só dígitos, 55 + DDD + número), o pedido pelo WhatsApp passa a valer sempre que a agenda estiver desligada ou fora do ar.
